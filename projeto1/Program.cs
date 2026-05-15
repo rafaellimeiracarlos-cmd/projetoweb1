@@ -1,4 +1,19 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using projeto1.repositorio;
+
 var builder = WebApplication.CreateBuilder(args);
+ 
+
+//configurar o servico de autenticacao do sistema
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme);
+ .AddCookiee(Options =>
+
+ {
+     Options.LoginPath = "/Usuario/Logar";
+     Options.AccessDeniedPath = "/Usuario/AcessoNegado";
+ });
+builder.Services.AddScoped<usuariorepositorio>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
